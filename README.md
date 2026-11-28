@@ -1,7 +1,20 @@
-# Gig Visuals
+# Gig Visuals — audio-reactive live visuals for bands, in the browser
 
-Live visuals for the Block Party set, driven by the room. Point a laptop at the PA,
-pick an engine, hit full screen. No click track, no MIDI, nothing to cue.
+**Mic-driven VJ visuals for a live gig.** Point a laptop at the PA, pick an engine,
+hit full screen: the page listens to the room, detects beats and tempo, and drives
+Hydra-style shaders, MilkDrop-style feedback, fractals, a three.js scene and more.
+No click track, no MIDI, nothing to cue, nothing to install. Built for the Block
+Party set.
+
+**▶ Live demo:** https://rachokthebot-dev.github.io/gig-visuals/ (pick **Demo audio** if you're not near a PA)
+
+![Gig Visuals landing page: Block Party title, audio source picker, and the visual engine cards](docs/screenshots/landing.webp)
+
+| Fractal engine (Julia orbit traps) | Hydra engine (shader chain) |
+|---|---|
+| ![Fractal engine reacting to the demo audio, with the set list on the right](docs/screenshots/fractal-engine.webp) | ![Hydra shader-chain engine over the song artwork](docs/screenshots/hydra-engine.webp) |
+
+## Set lists
 
 Two set lists, each its own page:
 
@@ -14,6 +27,8 @@ engines, audio analysis and build tools; only the theme file differs
 song count from whichever one loaded.
 
 ## Anton 10.2026
+
+![Anton 10.2026 set landing page: bright gold-and-sky theme](docs/screenshots/anton-set.webp)
 
 Fourteen Russian rock songs, read straight out of the Shreddy folder of the same name
 (`apps/shreddy/dev.db`). Unlike the Block Party set, Shreddy already holds a **measured**
@@ -29,11 +44,12 @@ Open it on the laptop that drives the projector, allow the microphone, press `F`
 No install, no build step, no dependencies — it also runs offline from a local copy.
 Not near a PA? Pick **Demo audio** and it plays its own bed.
 
-## The three engines
+## Visual engines
 
-Picked from a survey of live-visual tools; these are the three that run in a browser
-with nothing to install. Implemented here directly rather than embedded, so the whole
-thing is one offline folder and every song can theme them.
+The first three were picked from a survey of live-visual tools as the ones that run in
+a browser with nothing to install; Fractal, Three and SDF came later. All are
+implemented here directly rather than embedded, so the whole thing is one offline
+folder and every song can theme them.
 
 | Key | Engine | What it is |
 | --- | ------ | ---------- |
@@ -42,9 +58,10 @@ thing is one offline folder and every song can theme them.
 | `3` | **p5** | A flow field of particles over a radial spectrum ring, kicked outward on every detected beat. |
 | `4` | **Fractal** | An escape-time Julia set (Burning Ship on the heavier songs), coloured through orbit traps. The constant drifts on the bass, the zoom punches on the beat, and the artwork rides the same trap field. |
 | `5` | **Three** | A real 3D scene via three.js. The song's artwork becomes an equirectangular environment map, so the metal carries genuine reflections of the photograph and the room behind it is the photograph too. PBR shading, ACES tone mapping, audio-driven surface displacement. |
+| `6` | **SDF** | Raymarched terrain under volumetric haze. Nothing is geometry: at full presence the artwork's luminance *is* the landscape and the camera flies through it. The most expensive engine. |
 | `0` | Auto | Each song uses the engine it was written for. **This is the one to run at the gig.** |
 
-Every song defines parameters for all three, so any engine can carry the whole set.
+Every song defines parameters for every engine, so any engine can carry the whole set.
 
 ## Audio sources
 
@@ -75,7 +92,7 @@ the whole set. A track running out advances to the next song.
 
 On screen, bottom left: back to the landing page, previous, play/pause, next, mute.
 
-`←` `→` `space` song · `1` `2` `3` engine · `0` auto · `P` play/pause · `M` mute ·
+`←` `→` `space` song · `1`–`6` engine · `0` auto · `P` play/pause · `M` mute ·
 `S` set list · `H` hide HUD · `F` full screen · `Esc` landing page.
 Clicking a row in the set list jumps to that song.
 
@@ -95,7 +112,7 @@ reacting while muted.
 | 7 | Back On the Chain Gang | Pretenders | Hydra | 80s chrome, cold blue with amber |
 | 8 | Immigrant Song | Led Zeppelin | MilkDrop | Ice and fire — cyan glacier torn by molten orange |
 
-## How the listening works
+## How the beat detection works
 
 `js/audio.js`:
 
@@ -127,7 +144,7 @@ Serve over `localhost` or https; browsers refuse microphone access from `file://
 
 …and the app will play your own files on the next load.
 
-## Changing the look
+## Customizing themes per song
 
 Everything is in `js/themes.js` — one entry per song: three palette colours, a background,
 the preferred engine, a parameter block per engine, and the `audio` block (root note, drive,
@@ -235,3 +252,7 @@ its half-time pattern puts a snare only on the three, which is genuinely ambiguo
 
 And the honest limit: this is still synthesis. It should read as a decent programmed
 rehearsal demo, not as a recording. For the actual songs, use **My tracks**.
+
+## License
+
+MIT, see [`LICENSE`](LICENSE).
